@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NoiseGuard</title>
+  <link rel="manifest" href="/ui/manifest.json" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #151a23;
+      --accent: #4cc9f0;
+      --danger: #f94144;
+      --ok: #43aa8b;
+      --text: #e6e9ef;
+      --muted: #aab2c5;
+    }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Noto Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 520px;
+      margin: 20px auto;
+      padding: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .label {
+      color: var(--muted);
+    }
+    .btn {
+      border: none;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-block {
+      background: var(--danger);
+      color: #fff;
+    }
+    .btn-unblock {
+      background: var(--ok);
+      color: #fff;
+    }
+    .btn-save {
+      background: var(--accent);
+      color: #07111c;
+    }
+    input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #2c3444;
+      background: #0f131c;
+      color: var(--text);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .status {
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="loginCard">
+      <h2>Login</h2>
+      <div class="row">
+        <input id="login_user" type="text" placeholder="Username" />
+      </div>
+      <div class="row">
+        <input id="login_pass" type="password" placeholder="Password" />
+      </div>
+      <button class="btn btn-save" id="loginBtn">Login</button>
+      <div id="loginStatus" class="status" style="margin-top:8px;"></div>
+    </div>
+
+    <div id="mainContent" style="display:none;">
+      <div class="card">
+        <h2>NoiseGuard Control</h2>
+        <div class="row">
+          <button class="btn btn-block" id="blockNow">Block Now</button>
+          <button class="btn btn-unblock" id="unblockNow">Unblock Now</button>
+          <button class="btn btn-save" id="logoutBtn">Logout</button>
+        </div>
+        <div id="status" class="status">Loading...</div>
+      </div>
+
+      <div class="card">
+        <h3>Status</h3>
+        <div class="row"><span class="label">State</span><span id="state">-</span></div>
+        <div class="row"><span class="label">Reason</span><span id="reason">-</span></div>
+        <div class="row"><span class="label">Count</span><span id="count">-</span></div>
+        <div class="row"><span class="label">Current dB</span><span id="db">-</span></div>
+        <div class="row"><span class="label">Threshold</span><span id="threshold">-</span></div>
+        <div class="row"><span class="label">Remaining</span><span id="remaining">-</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Settings</h3>
+        <div class="grid">
+          <div>
+            <label class="label">Threshold dB</label>
+            <input id="threshold_db" type="number" step="0.1" />
+          </div>
+          <div>
+            <label class="label">User Offset dB</label>
+            <input id="user_offset_db" type="number" step="0.1" />
+          </div>
+          <div>
+            <label class="label">Block Seconds</label>
+          <input id="block_seconds" type="number" min="4" />
+          </div>
+          <div>
+            <label class="label">Debounce Seconds</label>
+          <input id="debounce_seconds" type="number" step="0.1" min="0" />
+          </div>
+          <div>
+            <label class="label">Cooldown Seconds</label>
+          <input id="cooldown_seconds" type="number" step="0.1" min="0" />
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-save" id="saveConfig">Save Settings</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Change Password</h3>
+        <div class="row">
+          <input id="old_password" type="password" placeholder="Old password" />
+        </div>
+        <div class="row">
+          <input id="new_password" type="password" placeholder="New password (min 6 chars)" />
+        </div>
+        <button class="btn btn-save" id="changePassword">Change Password</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/ui/app.js"></script>
+</body>
+</html>

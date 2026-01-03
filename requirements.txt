@@ -1,0 +1,14 @@
+pywin32
+fastapi
+uvicorn
+pydantic
+sounddevice
+numpy
+pystray
+Pillow
+requests
+sseclient-py
+psutil
+winotify
+PyJWT
+bcrypt

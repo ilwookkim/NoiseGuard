@@ -1,0 +1,10 @@
+{
+  "threshold_db": 70.0,
+  "user_offset_db": 0.0,
+  "block_seconds": 60,
+  "debounce_seconds": 1.0,
+  "cooldown_seconds": 10.0,
+  "internal_mic_name_regex": "Microphone Array|Internal|Built-in|내장|Array|Mikrofonrekke.*Intel",
+  "allow_lan": false,
+  "api_token": ""
+}
